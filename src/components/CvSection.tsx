@@ -18,6 +18,7 @@ import {
   Users,
 } from "lucide-react";
 import { gebChronicle } from "@/data/gebJourney";
+import { DiuMicroMark } from "@/components/DiuBadge";
 import { KineticHeading } from "@/components/KineticText";
 
 export function CvSection() {
@@ -70,7 +71,10 @@ export function CvSection() {
                   <h3 className="font-display text-xl font-bold tracking-tight text-white">
                     {profile.name}
                   </h3>
-                  <p className="font-mono text-[11px] text-emerald-300">ID: {profile.studentId}</p>
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300">
+                    <DiuMicroMark className="h-3 w-3 text-emerald-300" />
+                    DIU GEB · {profile.studentId}
+                  </p>
                 </div>
               </div>
 
@@ -107,6 +111,20 @@ export function CvSection() {
                     <Globe className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                     <span>{cv.nationality}</span>
                   </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {profile.socials.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target={s.href.startsWith("http") ? "_blank" : undefined}
+                      rel={s.href.startsWith("http") ? "noreferrer" : undefined}
+                      className="rounded-full border border-emerald-400/25 bg-emerald-900/60 px-2.5 py-0.5 font-mono text-[10px] text-emerald-100 transition-colors hover:border-emerald-300 hover:bg-emerald-800"
+                    >
+                      {s.label} ↗
+                    </a>
+                  ))}
                 </div>
               </div>
 

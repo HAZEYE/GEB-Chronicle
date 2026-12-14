@@ -21,6 +21,7 @@ import { bioAudio } from "@/components/BioAudioEngine";
 import { BioWebGLStage } from "@/components/BioWebGLStage";
 import { MicroscopeCursor } from "@/components/MicroscopeCursor";
 import { BioHud } from "@/components/BioHud";
+import { DiuMicroMark } from "@/components/DiuBadge";
 import { KineticHeading } from "@/components/KineticText";
 import { TheoryClassesSection } from "@/components/TheoryClassesSection";
 import { LabCoursesSection } from "@/components/LabCoursesSection";
@@ -82,7 +83,8 @@ export function GebExperienceShell() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
                 </span>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-900">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-900">
+                  <DiuMicroMark className="h-3.5 w-3.5 text-blue-800/80" />
                   DIU · GEB · {profile.batch}
                 </span>
                 <span className="hidden h-3 w-px bg-emerald-200 sm:inline-block" />
@@ -190,6 +192,28 @@ export function GebExperienceShell() {
                   </div>
                 ))}
               </motion.div>
+
+              {/* Clean Socials Row */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.48 }}
+                className="mt-6 flex flex-wrap items-center gap-2"
+              >
+                {profile.socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel={s.href.startsWith("http") ? "noreferrer" : undefined}
+                    data-cursor="OPEN"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-900/12 bg-white/85 px-3.5 py-1.5 font-mono text-[11px] font-medium text-emerald-900 shadow-sm backdrop-blur-md transition-all hover:border-emerald-500 hover:bg-emerald-50"
+                  >
+                    <span>{s.label}</span>
+                    <ArrowUpRight className="h-3 w-3 text-emerald-600" />
+                  </a>
+                ))}
+              </motion.div>
             </div>
           </div>
 
@@ -197,7 +221,7 @@ export function GebExperienceShell() {
             <div className="hidden items-center gap-2 font-mono text-[11px] text-emerald-900/65 sm:flex">
               <MapPin className="h-3.5 w-3.5 text-emerald-600" />
               <span>
-                {profile.university} · {profile.campus}
+                {profile.university} · DSC · 23.8769° N, 90.3202° E
               </span>
             </div>
 
@@ -325,10 +349,11 @@ export function GebExperienceShell() {
             </div>
 
             <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-emerald-800 pt-6 font-mono text-[11px] text-emerald-300/70 sm:flex-row sm:items-center">
-              <span>
+              <span className="inline-flex items-center gap-2">
+                <DiuMicroMark className="h-3.5 w-3.5 text-emerald-300" />
                 © {new Date().getFullYear()} {profile.name} · {profile.siteTitle}
               </span>
-              <span>{profile.campus}</span>
+              <span>Daffodil Smart City, Ashulia · 23.8769° N, 90.3202° E</span>
             </div>
           </div>
         </footer>
