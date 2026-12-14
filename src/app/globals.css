@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f8fcfa;
+  color: #06281c;
+}
+
+body {
+  background-color: #f8fcfa;
+  color: #06281c;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle organic micro-texture */
+.bio-grain {
+  background-image: radial-gradient(rgba(6, 78, 59, 0.045) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Crisp clinical green coordinate grid */
+.bio-grid {
+  background-image:
+    linear-gradient(to right, rgba(5, 150, 105, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 150, 105, 0.065) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Animated DNA base-pair marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 34s linear infinite;
+}
+
+/* Sleek green scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0faf5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(5, 150, 105, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(4, 120, 87, 0.65);
+}
+
+/* Hide default cursor only when custom reticle is active on desktop pointer devices */
+@media (pointer: fine) {
+  body.custom-reticle-active,
+  body.custom-reticle-active a,
+  body.custom-reticle-active button {
+    cursor: none !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #06281c !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
