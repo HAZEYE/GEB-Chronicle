@@ -38,7 +38,7 @@ export function TheoryClassesSection() {
           </span>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid items-start gap-5 md:grid-cols-2">
           {gebChronicle.theoryCourses.map((course, idx) => {
             const isOpen = expandedId === course.id;
             return (
