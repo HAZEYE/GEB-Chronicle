@@ -129,6 +129,8 @@ export const gebChronicle = {
     email: "arefinrahman45@gmail.com",
     phone: "+880 1312-646964",
     socials: [
+      { label: "Facebook", href: "https://www.facebook.com/AR.99.Arif", handle: "fb.com/AR.99.Arif" },
+      { label: "Instagram", href: "https://www.instagram.com/arefin_._/", handle: "@arefin_._" },
       { label: "GitHub", href: "https://github.com/HAZEYE", handle: "github.com/HAZEYE" },
       { label: "Email", href: "mailto:arefinrahman45@gmail.com", handle: "arefinrahman45@gmail.com" },
       {

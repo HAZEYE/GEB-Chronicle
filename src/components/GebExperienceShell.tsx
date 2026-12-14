@@ -221,7 +221,7 @@ export function GebExperienceShell() {
             <div className="hidden items-center gap-2 font-mono text-[11px] text-emerald-900/65 sm:flex">
               <MapPin className="h-3.5 w-3.5 text-emerald-600" />
               <span>
-                {profile.university} · DSC · 23.8769° N, 90.3202° E
+                {profile.university} · {profile.campus}
               </span>
             </div>
 
@@ -353,7 +353,7 @@ export function GebExperienceShell() {
                 <DiuMicroMark className="h-3.5 w-3.5 text-emerald-300" />
                 © {new Date().getFullYear()} {profile.name} · {profile.siteTitle}
               </span>
-              <span>Daffodil Smart City, Ashulia · 23.8769° N, 90.3202° E</span>
+              <span>{profile.campus}</span>
             </div>
           </div>
         </footer>
