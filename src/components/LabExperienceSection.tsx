@@ -62,7 +62,7 @@ export function LabExperienceSection() {
               className="mt-2 font-display text-3xl font-bold tracking-tight text-emerald-950 sm:text-5xl"
             />
             <p className="mt-3 text-sm leading-relaxed text-emerald-950/70 sm:text-base">
-              Documented strictly from completed and active Semester 01 practicals — nothing
+              Documented strictly from completed and active Trimester 01 practicals — nothing
               unlearned or speculative. Switch between my hands-on lab logs and interactive
               equipment notes.
             </p>
@@ -205,7 +205,7 @@ export function LabExperienceSection() {
 
                     <div className="mt-4 flex items-center justify-between gap-2 font-mono text-[11px]">
                       <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-800">
-                        Semester 0{eq.semester}
+                        Trimester 0{eq.semester}
                       </span>
                       <span className="inline-flex items-center gap-1 font-semibold text-emerald-800">
                         Open Simulator &amp; Notes
@@ -358,7 +358,7 @@ export function LabExperienceSection() {
 
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
                 <Wrench className="h-3 w-3" />
-                Semester 0{selectedEq.semester} Instrument
+                Trimester 0{selectedEq.semester} Instrument
               </span>
 
               <h3

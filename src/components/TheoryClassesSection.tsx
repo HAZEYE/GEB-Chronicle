@@ -27,14 +27,14 @@ export function TheoryClassesSection() {
             <p className="mt-3 text-sm leading-relaxed text-emerald-950/70 sm:text-base">
               Enrolled lecture courses for{" "}
               <span className="font-semibold text-emerald-900">
-                Semester 01 ({gebChronicle.profile.currentTerm} · {gebChronicle.profile.batch})
+                Trimester 01 ({gebChronicle.profile.currentTerm} · {gebChronicle.profile.batch})
               </span>
               . Click any course to inspect the chapters studied so far.
             </p>
           </div>
 
           <span className="w-fit rounded-full border border-emerald-200 bg-white/90 px-4 py-1.5 font-mono text-xs font-semibold text-emerald-800 shadow-sm">
-            {gebChronicle.theoryCourses.length} Theory Courses · Sem 01
+            {gebChronicle.theoryCourses.length} Theory Courses · Tri 01
           </span>
         </div>
 

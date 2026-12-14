@@ -21,14 +21,14 @@ export function LabCoursesSection() {
             <p className="mt-3 text-sm leading-relaxed text-emerald-950/70 sm:text-base">
               My active laboratory courses in{" "}
               <span className="font-semibold text-emerald-900">
-                Semester 01 ({gebChronicle.profile.currentTerm})
+                Trimester 01 ({gebChronicle.profile.currentTerm})
               </span>{" "}
               and the lessons covered in each practical class.
             </p>
           </div>
 
           <span className="w-fit rounded-full border border-emerald-200 bg-white/90 px-4 py-1.5 font-mono text-xs font-semibold text-emerald-800 shadow-sm">
-            {gebChronicle.labCourses.length} Lab Courses · Sem 01
+            {gebChronicle.labCourses.length} Lab Courses · Tri 01
           </span>
         </div>
 

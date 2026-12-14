@@ -74,10 +74,10 @@ export const gebChronicle = {
     faculty: "Faculty of Health & Life Sciences",
     university: "Daffodil International University (DIU)",
     campus: "Daffodil Smart City, Birulia, Savar, Dhaka",
-    program: "B.Sc. (Hons.) in Genetic Engineering & Biotechnology",
+    program: "B.Sc. (Hons.) in Genetic Engineering & Biotechnology (Trimester)",
     headline: "Arefin Rahman — DIU GEB Chronicle.",
     subheadline:
-      "Recording my real undergraduate journey in Genetic Engineering & Biotechnology at Daffodil International University — separated cleanly into Theory Classes, Lab Courses, and Hands-On Lab Experience. Updated at the end of every semester.",
+      "Recording my real 4-year undergraduate journey in Genetic Engineering & Biotechnology at Daffodil International University — separated cleanly into Theory Classes, Lab Courses, and Hands-On Lab Experience. Updated at the end of every trimester.",
     email: "arefinrahman45@gmail.com",
     socials: [
       { label: "GitHub", href: "https://github.com/HAZEYE", handle: "github.com/HAZEYE" },
@@ -90,11 +90,11 @@ export const gebChronicle = {
     ],
   },
 
-  /** Only semesters you have started or completed */
+  /** Only trimesters you have started or completed */
   loggedSemesters: [
     {
       number: 1,
-      label: "Semester 01",
+      label: "Trimester 01",
       term: "Fall 2026",
       status: "Active" as const,
     },
@@ -314,7 +314,7 @@ export const gebChronicle = {
       specs: [
         { label: "Total Mag", value: "40× – 1000×" },
         { label: "Eyepiece", value: "10× Widefield" },
-        { label: "Used In", value: "Sem 01 Labs" },
+        { label: "Used In", value: "Tri 01 Labs" },
       ],
     },
     {
@@ -342,7 +342,7 @@ export const gebChronicle = {
       specs: [
         { label: "Range", value: "2 µL – 1000 µL" },
         { label: "Stops", value: "1st & 2nd" },
-        { label: "Used In", value: "Sem 01 Intro" },
+        { label: "Used In", value: "Tri 01 Intro" },
       ],
     },
   ] as LearnedEquipment[],
