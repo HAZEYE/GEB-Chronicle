@@ -29,7 +29,7 @@ import { LabExperienceSection } from "@/components/LabExperienceSection";
 const TICKER_ITEMS = [
   "AREFIN RAHMAN · ID 263-59-037 · BATCH 263-A",
   "DIU · DEPT. OF GENETIC ENGINEERING & BIOTECHNOLOGY",
-  "FALL 2026 · TRIMESTER 01",
+  "FALL 2026 · SEMESTER 01",
   "0512-1101 INTRO TO GEB · 0512-1103 ANIMAL SCIENCES · 0512-1105 PLANT SCIENCE",
   "0512-1104 ANIMAL PRACTICAL · 0512-1106 PLANT PRACTICAL",
 ];
@@ -86,7 +86,7 @@ export function GebExperienceShell() {
                 </span>
                 <span className="hidden h-3 w-px bg-emerald-200 sm:inline-block" />
                 <span className="hidden font-mono text-[11px] font-medium text-emerald-700 sm:inline">
-                  {profile.currentTerm} · Trimester 0{profile.currentSemester}
+                  {profile.currentTerm} · Semester 0{profile.currentSemester}
                 </span>
               </motion.div>
 
@@ -152,7 +152,7 @@ export function GebExperienceShell() {
               >
                 {[
                   {
-                    value: `Tri 0${profile.currentSemester}`,
+                    value: `Sem 0${profile.currentSemester}`,
                     label: `${profile.currentTerm} (1/12)`,
                   },
                   {
@@ -247,7 +247,7 @@ export function GebExperienceShell() {
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-emerald-100/75">
                   {profile.program} ({profile.batch}, {profile.currentTerm}) at {profile.university}.
-                  Updated at the end of every trimester with real completed coursework and lab work.
+                  Updated at the end of every semester with real completed coursework and lab work.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">

@@ -57,7 +57,7 @@ export default function ResumePage() {
         {/* Theory Classes */}
         <section className="mt-8">
           <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
-            Theory Classes — Trimester 0{profile.currentSemester} ({profile.currentTerm})
+            Theory Classes — Semester 0{profile.currentSemester} ({profile.currentTerm})
           </h2>
           <div className="mt-4 space-y-3">
             {theoryCourses.map((c) => (
