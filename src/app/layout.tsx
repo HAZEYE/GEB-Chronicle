@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GEB Chronicle — DIU Genetic Engineering & Biotechnology",
+  title: "GEB Chronicle — Arefin Rahman · DIU Genetic Engineering & Biotechnology",
   description: gebJourney.profile.subheadline,
 };
 

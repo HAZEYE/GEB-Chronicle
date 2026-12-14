@@ -17,7 +17,7 @@ import { gebJourney, type LabExperiment } from "@/data/gebJourney";
 import { KineticHeading } from "@/components/KineticText";
 import { bioAudio } from "@/components/BioAudioEngine";
 
-const categories = ["All", "Molecular Biology", "Microbiology", "Biochemistry"] as const;
+const categories = ["All", "Genetics", "Molecular Biology", "Microbiology", "Biochemistry"] as const;
 
 export function LabLogbook() {
   const [selectedCat, setSelectedCat] = useState<(typeof categories)[number]>("All");

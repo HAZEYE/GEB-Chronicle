@@ -164,8 +164,8 @@ export function GebExperienceShell() {
               >
                 {[
                   {
-                    value: `${stats.completedCount} / ${stats.totalSemesters}`,
-                    label: "Semesters Logged",
+                    value: stats.activeSemesterLabel,
+                    label: `of ${stats.totalSemesters} Semesters`,
                     accent: "text-emerald-800",
                   },
                   {
@@ -179,8 +179,14 @@ export function GebExperienceShell() {
                     accent: "text-green-700",
                   },
                   {
-                    value: `${stats.completedCredits} cr`,
-                    label: `of ${stats.totalProgramCredits} B.Sc.`,
+                    value:
+                      stats.completedCredits > 0
+                        ? `${stats.completedCredits} cr`
+                        : `${stats.activeCredits} cr`,
+                    label:
+                      stats.completedCredits > 0
+                        ? `of ${stats.totalProgramCredits} B.Sc.`
+                        : "Active Sem 01 Load",
                     accent: "text-emerald-900",
                   },
                 ].map((stat) => (
