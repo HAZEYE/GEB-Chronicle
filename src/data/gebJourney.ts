@@ -254,7 +254,7 @@ export const gebChronicle = {
       title: "Basic Plant Science with Practical",
       semester: 1,
       term: "Fall 2026",
-      instructor: "Sourav Biswas Nayan",
+      instructor: "Dr. Md. Mahmudul Islam",
       section: "263-A1 & 263-A2",
       pairedTheoryCode: "0512-1105",
       summary:
