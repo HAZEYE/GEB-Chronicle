@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { gebJourney } from "@/data/gebJourney";
+import { gebChronicle } from "@/data/gebJourney";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,8 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GEB Chronicle — Arefin Rahman · DIU Genetic Engineering & Biotechnology",
-  description: gebJourney.profile.subheadline,
+  title: `${gebChronicle.profile.siteTitle} — ${gebChronicle.profile.name} · DIU GEB`,
+  description: gebChronicle.profile.subheadline,
 };
 
 export default function RootLayout({

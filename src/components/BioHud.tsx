@@ -4,16 +4,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Dna, FileText, Volume2, VolumeX } from "lucide-react";
-import { gebJourney } from "@/data/gebJourney";
+import { gebChronicle } from "@/data/gebJourney";
 import { bioAudio } from "@/components/BioAudioEngine";
 
 export const CHAPTERS = [
-  { id: "origin", code: "00", label: "Origin" },
-  { id: "journey", code: "01", label: "4-Yr Chronicle" },
-  { id: "equipment", code: "02", label: "Lab Equipment" },
-  { id: "logbook", code: "03", label: "Wet-Lab Logs" },
-  { id: "sequencer", code: "04", label: "DNA Console" },
-  { id: "contact", code: "05", label: "Connect" },
+  { id: "origin", code: "00", label: "Overview" },
+  { id: "theory", code: "01", label: "Theory" },
+  { id: "labs", code: "02", label: "Labs" },
+  { id: "lab-work", code: "03", label: "Lab Work" },
+  { id: "contact", code: "04", label: "Connect" },
 ] as const;
 
 export function BioHud({
@@ -68,7 +67,6 @@ export function BioHud({
 
   return (
     <>
-      {/* Top Frosted White-and-Green Telemetry Bar */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
@@ -88,25 +86,37 @@ export function BioHud({
             </span>
             <div className="leading-tight">
               <div className="font-display text-sm font-semibold tracking-tight text-emerald-950">
-                {gebJourney.profile.name}
+                {gebChronicle.profile.siteTitle}
               </div>
               <div className="font-mono text-[10px] font-medium uppercase tracking-widest text-emerald-700">
-                DIU · GEB Chronicle
+                {gebChronicle.profile.name} · DIU GEB
               </div>
             </div>
           </a>
 
-          {/* Center Chapter Readout */}
-          <div className="hidden items-center gap-3 rounded-full border border-emerald-200/90 bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur-md md:flex">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-            <span className="font-mono text-xs font-semibold text-emerald-800">
-              {currentChapter.code} / 05
-            </span>
-            <span className="h-3 w-px bg-emerald-200" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-900/75">
-              {currentChapter.label}
-            </span>
-          </div>
+          {/* Clean Center Quick Nav */}
+          <nav
+            aria-label="Primary sections"
+            className="hidden items-center gap-1 rounded-full border border-emerald-200/90 bg-white/85 px-2 py-1 shadow-sm backdrop-blur-md md:flex"
+          >
+            {CHAPTERS.slice(1, 4).map((ch, i) => {
+              const isActive = activeIdx === i + 1;
+              return (
+                <a
+                  key={ch.id}
+                  href={`#${ch.id}`}
+                  onClick={() => bioAudio.playTick(560 + i * 50)}
+                  className={`rounded-full px-3.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+                    isActive
+                      ? "bg-emerald-800 text-white"
+                      : "text-emerald-900/75 hover:bg-emerald-50 hover:text-emerald-950"
+                  }`}
+                >
+                  {ch.label}
+                </a>
+              );
+            })}
+          </nav>
 
           {/* Right Controls */}
           <div className="flex items-center gap-2.5">
@@ -125,11 +135,6 @@ export function BioHud({
                 <>
                   <Volume2 className="h-3.5 w-3.5 text-emerald-200" />
                   <span className="hidden sm:inline">Sound On</span>
-                  <span className="flex items-end gap-0.5">
-                    <span className="h-2.5 w-0.5 animate-pulse bg-emerald-200" />
-                    <span className="h-1.5 w-0.5 animate-pulse bg-white [animation-delay:150ms]" />
-                    <span className="h-3 w-0.5 animate-pulse bg-emerald-200 [animation-delay:300ms]" />
-                  </span>
                 </>
               ) : (
                 <>
@@ -145,7 +150,7 @@ export function BioHud({
               className="inline-flex items-center gap-1.5 rounded-full border border-emerald-800 bg-emerald-900 px-3.5 py-1.5 font-mono text-[11px] font-medium text-white shadow-sm transition-all hover:bg-emerald-800"
             >
               <FileText className="h-3.5 w-3.5 text-emerald-200" />
-              Lab CV
+              CV
             </Link>
           </div>
         </div>
@@ -156,6 +161,9 @@ export function BioHud({
         aria-label="Chapter Navigation"
         className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 lg:flex"
       >
+        <div className="font-mono text-[10px] font-semibold text-emerald-800">
+          {currentChapter.code} / 04
+        </div>
         <nav className="flex flex-col items-end gap-2">
           {CHAPTERS.map((chapter, idx) => {
             const isActive = idx === activeIdx;
@@ -197,7 +205,7 @@ export function BioHud({
           })}
         </nav>
 
-        <div className="relative mr-1.5 h-28 w-[3px] overflow-hidden rounded-full bg-emerald-900/12">
+        <div className="relative mr-1.5 h-24 w-[3px] overflow-hidden rounded-full bg-emerald-900/12">
           <motion.div
             style={{ scaleY: smoothProgress, transformOrigin: "top" }}
             className="h-full w-full bg-gradient-to-b from-emerald-800 via-emerald-500 to-green-400"
