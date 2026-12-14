@@ -4,7 +4,7 @@ export interface TheoryCourse {
   title: string;
   semester: number;
   term: string;
-  instructor?: string;
+  instructor: string;
   section?: string;
   summary: string;
   topics: string[];
@@ -16,6 +16,7 @@ export interface LabCourse {
   title: string;
   semester: number;
   term: string;
+  instructor: string;
   section?: string;
   pairedTheoryCode: string;
   summary: string;
@@ -52,13 +53,60 @@ export interface LabWorkLog {
   takeaway: string;
 }
 
+export interface CvData {
+  tagline: string;
+  highlights: string[];
+  phone: string;
+  email: string;
+  location: string;
+  nationality: string;
+  dateOfBirth: string;
+  professionalProfile: string;
+  education: {
+    degree: string;
+    institution: string;
+    period: string;
+    result: string;
+    details?: string;
+  }[];
+  workExperience: {
+    role: string;
+    organization: string;
+    period: string;
+    bullets: string[];
+  }[];
+  leadership: {
+    role: string;
+    organization: string;
+    period: string;
+    description: string;
+  }[];
+  certifiedProjects: {
+    title: string;
+    badge: string;
+    description: string;
+  }[];
+  technicalSkills: {
+    name: string;
+    level: string;
+    percent: number;
+  }[];
+  skillTags: string[];
+  languages: {
+    name: string;
+    level: string;
+    percent: number;
+  }[];
+  interests: string[];
+}
+
 /**
  * ============================================================================
  * GEB CHRONICLE — AREFIN RAHMAN (DIU GEB · ID: 263-59-037 · Batch 263-A)
  *
  * STRICTLY REAL PROGRESS ONLY — Nothing future or uncompleted.
- * At the end of each semester, simply append your new courses, labs,
- * equipment learned, and lab work logs to the arrays below and push!
+ * At the end of each semester, append your new courses, labs, equipment,
+ * and lab work logs below and push to GitHub.
  * ============================================================================
  */
 export const gebChronicle = {
@@ -77,8 +125,9 @@ export const gebChronicle = {
     program: "B.Sc. (Hons.) in Genetic Engineering & Biotechnology (Trisemester)",
     headline: "Arefin Rahman — DIU GEB Chronicle.",
     subheadline:
-      "Recording my real 4-year undergraduate journey in Genetic Engineering & Biotechnology at Daffodil International University — separated cleanly into Theory Classes, Lab Courses, and Hands-On Lab Experience. Updated at the end of every semester.",
+      "Recording my real 4-year undergraduate journey in Genetic Engineering & Biotechnology at Daffodil International University — separated cleanly into Theory Classes, Lab Courses, Hands-On Lab Experience, and Curriculum Vitae. Updated at the end of every semester.",
     email: "arefinrahman45@gmail.com",
+    phone: "+880 1312-646964",
     socials: [
       { label: "GitHub", href: "https://github.com/HAZEYE", handle: "github.com/HAZEYE" },
       { label: "Email", href: "mailto:arefinrahman45@gmail.com", handle: "arefinrahman45@gmail.com" },
@@ -90,7 +139,6 @@ export const gebChronicle = {
     ],
   },
 
-  /** Only semesters you have started or completed */
   loggedSemesters: [
     {
       number: 1,
@@ -100,7 +148,7 @@ export const gebChronicle = {
     },
   ],
 
-  /** 01 — THEORY CLASSES (Real enrolled Fall 2026 courses only) */
+  /** 01 — THEORY CLASSES (Real Fall 2026 enrolled courses + course teachers) */
   theoryCourses: [
     {
       id: "0512-1101",
@@ -108,6 +156,7 @@ export const gebChronicle = {
       title: "Introduction to Genetic Engineering and Biotechnology",
       semester: 1,
       term: "Fall 2026",
+      instructor: "Prof. Dr. Khondoker Moazzem Hossain",
       section: "Batch 263-A",
       summary:
         "Core introductory course exploring recombinant DNA principles, biotechnology in medicine, food, agriculture, animal production, and biosafety.",
@@ -145,6 +194,7 @@ export const gebChronicle = {
       title: "Basic Plant Science",
       semester: 1,
       term: "Fall 2026",
+      instructor: "Sourav Biswas Nayan",
       section: "Batch 263-A",
       summary:
         "Foundational botany covering plant cellular organization, tissue systems, external morphology, root and stem anatomy, medicinal plants, and plant diseases.",
@@ -163,6 +213,7 @@ export const gebChronicle = {
       title: "Communicative English",
       semester: 1,
       term: "Fall 2026",
+      instructor: "Shabnam Mustari Lia",
       section: "Batch 263-A",
       summary:
         "Academic communication, technical grammar, structured paragraph composition, formal application writing, and reading comprehension.",
@@ -175,7 +226,7 @@ export const gebChronicle = {
     },
   ] as TheoryCourse[],
 
-  /** 02 — LAB COURSES (Real enrolled Fall 2026 lab courses only) */
+  /** 02 — LAB COURSES (Real Fall 2026 lab courses + course teachers) */
   labCourses: [
     {
       id: "0512-1104",
@@ -183,6 +234,7 @@ export const gebChronicle = {
       title: "Introduction to Animal Sciences Practical",
       semester: 1,
       term: "Fall 2026",
+      instructor: "Asfia Ruhama",
       section: "Batch 263-A",
       pairedTheoryCode: "0512-1103",
       summary:
@@ -202,6 +254,7 @@ export const gebChronicle = {
       title: "Basic Plant Science with Practical",
       semester: 1,
       term: "Fall 2026",
+      instructor: "Sourav Biswas Nayan",
       section: "263-A1 & 263-A2",
       pairedTheoryCode: "0512-1105",
       summary:
@@ -346,4 +399,115 @@ export const gebChronicle = {
       ],
     },
   ] as LearnedEquipment[],
+
+  /** 04 — DIRECT CURRICULUM VITAE (Embedded directly on site — zero Drive link) */
+  cv: {
+    tagline: "Undergraduate Student · Genetic Engineering & Biotechnology",
+    highlights: [
+      "Biotechnology",
+      "Python & Java",
+      "Digital PR & Media",
+      "BNCC & Club Leadership",
+    ],
+    phone: "+880 1312-646964",
+    email: "arefinrahman45@gmail.com",
+    location: "Dhaka, Bangladesh",
+    nationality: "Bangladeshi",
+    dateOfBirth: "27 April 2004",
+    professionalProfile:
+      "Driven first-year undergraduate pursuing a B.Sc. in Genetic Engineering and Biotechnology at Daffodil International University. Pairs a strong scientific academic record with hands-on skills in computing, Python, Java, and AI-assisted development. Brings proven leadership as a BNCC Platoon Commander and Photography Club Ex-President, alongside practical experience in digital PR, customer sales, and social media management, plus certified school-level engineering innovations.",
+    education: [
+      {
+        degree: "B.Sc. in Genetic Engineering and Biotechnology",
+        institution: "Daffodil International University (DIU), Dhaka",
+        period: "1st Year · Present",
+        result: "Ongoing",
+        details:
+          "Focusing on molecular biology, genetics, and biotechnology integrated with modern computational skills.",
+      },
+      {
+        degree: "Higher Secondary Certificate (HSC) — Science",
+        institution: "Bangladesh International School & College (BISC), Nirjhor Cantonment",
+        period: "2024",
+        result: "GPA: 4.85 / 5.00",
+      },
+      {
+        degree: "Secondary School Certificate (SSC) — Science",
+        institution: "South Point School and College, Dhaka",
+        period: "2022",
+        result: "GPA: 5.00 / 5.00",
+      },
+    ],
+    workExperience: [
+      {
+        role: "Social Media Manager",
+        organization: "Exhaust Mania",
+        period: "2023",
+        bullets: [
+          "Managed official social media channels, overseeing content scheduling, audience engagement, and brand consistency.",
+          "Planned digital campaigns and interactive posts to grow community reach and maintain active follower engagement.",
+        ],
+      },
+      {
+        role: "Digital Platforms Manager",
+        organization: "Atika Foods",
+        period: "2021 – 2022",
+        bullets: [
+          "Led digital public relations (PR) management across online channels to strengthen brand reputation and customer trust.",
+          "Handled customer sales services, responding promptly to inquiries, coordinating orders, and ensuring client satisfaction.",
+        ],
+      },
+    ],
+    leadership: [
+      {
+        role: "Platoon Commander & Drummer",
+        organization: "BNCC · BISC Nirjhor",
+        period: "2024",
+        description:
+          "Commanded platoon drills and performed ceremonial percussion during formal parades, building discipline, coordination, and unit leadership.",
+      },
+      {
+        role: "Ex-President",
+        organization: "Photography Club · BISC Nirjhor",
+        period: "BISC",
+        description:
+          "Led club operations, organized creative student initiatives, and fostered visual storytelling and event coverage across campus.",
+      },
+    ],
+    certifiedProjects: [
+      {
+        title: "Functional Drone Prototype",
+        badge: "Certified · School Level",
+        description:
+          "Designed and assembled a working drone model applying aerodynamics, electronics integration, and hands-on troubleshooting.",
+      },
+      {
+        title: "Compact DIY Vacuum Cleaner Machine",
+        badge: "Certified · School Level",
+        description:
+          "Engineered a functional miniature vacuum cleaner demonstrating applied airflow mechanics and resourceful hardware prototyping.",
+      },
+      {
+        title: "Mirpur Urban Sewage System Model",
+        badge: "Certified · School Level",
+        description:
+          "Built a scaled civic-engineering drainage model proposing structured urban sewage management solutions for the Mirpur area.",
+      },
+    ],
+    technicalSkills: [
+      { name: "Computer Proficiency", level: "Advanced", percent: 92 },
+      { name: "AI-Assisted Development", level: "Proficient", percent: 84 },
+      { name: "Digital PR & Social Media", level: "Experienced", percent: 82 },
+      { name: "Python Programming", level: "Intermediate", percent: 70 },
+      { name: "Java Programming", level: "Intermediate", percent: 68 },
+    ],
+    skillTags: ["Team Leadership", "Customer Sales", "Rapid Prototyping", "Photography"],
+    languages: [
+      { name: "Bangla", level: "Native", percent: 100 },
+      { name: "English", level: "Proficient", percent: 88 },
+      { name: "Hindi", level: "Conversational", percent: 70 },
+      { name: "Japanese", level: "Learning (Duolingo)", percent: 28 },
+    ],
+    interests: ["Travel & Exploration", "Cinema & Series", "Culinary Discovery"],
+  } as CvData,
 };

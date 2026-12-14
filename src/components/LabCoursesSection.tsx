@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, CheckCircle2, FlaskConical } from "lucide-react";
+import { Calendar, CheckCircle2, FlaskConical, User } from "lucide-react";
 import { gebChronicle } from "@/data/gebJourney";
 import { KineticHeading } from "@/components/KineticText";
 
@@ -63,6 +63,10 @@ export function LabCoursesSection() {
                 <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-emerald-950">
                   {lab.title}
                 </h3>
+                <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/75 px-3 py-1 font-mono text-[11px] font-medium text-emerald-800">
+                  <User className="h-3.5 w-3.5 text-emerald-600" />
+                  <span>Course Teacher: {lab.instructor}</span>
+                </div>
                 <p className="mt-2.5 text-sm leading-relaxed text-emerald-950/75">{lab.summary}</p>
               </div>
 

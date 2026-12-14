@@ -12,7 +12,8 @@ export const CHAPTERS = [
   { id: "theory", code: "01", label: "Theory" },
   { id: "labs", code: "02", label: "Labs" },
   { id: "lab-work", code: "03", label: "Lab Work" },
-  { id: "contact", code: "04", label: "Connect" },
+  { id: "cv", code: "04", label: "CV" },
+  { id: "contact", code: "05", label: "Connect" },
 ] as const;
 
 export function BioHud({
@@ -99,7 +100,7 @@ export function BioHud({
             aria-label="Primary sections"
             className="hidden items-center gap-1 rounded-full border border-emerald-200/90 bg-white/85 px-2 py-1 shadow-sm backdrop-blur-md md:flex"
           >
-            {CHAPTERS.slice(1, 4).map((ch, i) => {
+            {CHAPTERS.slice(1, 5).map((ch, i) => {
               const isActive = activeIdx === i + 1;
               return (
                 <a
@@ -146,11 +147,11 @@ export function BioHud({
 
             <Link
               href="/resume"
-              data-cursor="CV"
+              data-cursor="PRINT CV"
               className="inline-flex items-center gap-1.5 rounded-full border border-emerald-800 bg-emerald-900 px-3.5 py-1.5 font-mono text-[11px] font-medium text-white shadow-sm transition-all hover:bg-emerald-800"
             >
               <FileText className="h-3.5 w-3.5 text-emerald-200" />
-              CV
+              Print CV
             </Link>
           </div>
         </div>
@@ -162,7 +163,7 @@ export function BioHud({
         className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 lg:flex"
       >
         <div className="font-mono text-[10px] font-semibold text-emerald-800">
-          {currentChapter.code} / 04
+          {currentChapter.code} / 05
         </div>
         <nav className="flex flex-col items-end gap-2">
           {CHAPTERS.map((chapter, idx) => {

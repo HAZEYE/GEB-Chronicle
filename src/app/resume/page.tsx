@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Dna, Mail, MapPin } from "lucide-react";
+import { ArrowLeft, Dna, Mail, MapPin, Phone } from "lucide-react";
 import { gebChronicle } from "@/data/gebJourney";
 import { PrintResumeButton } from "@/components/PrintResumeButton";
 
 export const metadata: Metadata = {
-  title: `Academic & Lab CV — ${gebChronicle.profile.name} (DIU GEB)`,
-  description: `Real coursework and laboratory record — ${gebChronicle.profile.program} at ${gebChronicle.profile.university}.`,
+  title: `Curriculum Vitae — ${gebChronicle.profile.name} (DIU GEB)`,
+  description: `Curriculum Vitae of ${gebChronicle.profile.name} — ${gebChronicle.profile.program} at ${gebChronicle.profile.university}.`,
 };
 
 export default function ResumePage() {
-  const { profile, theoryCourses, labCourses, labWorkLogs, equipmentLearned } = gebChronicle;
+  const { profile, cv, theoryCourses, labCourses } = gebChronicle;
 
   return (
     <div className="min-h-screen bg-[#f4fbf7] px-6 py-10 text-emerald-950 print:bg-white print:p-0">
@@ -26,80 +26,86 @@ export default function ResumePage() {
       </div>
 
       <main className="mx-auto max-w-4xl rounded-3xl border border-emerald-900/12 bg-white p-8 shadow-[0_24px_60px_-24px_rgba(6,95,70,0.16)] sm:p-12 print:max-w-none print:rounded-none print:border-0 print:p-0 print:shadow-none">
-        <header className="border-b border-emerald-900/12 pb-7">
+        {/* Header */}
+        <header className="border-b border-emerald-900/15 pb-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700">
                 <Dna className="h-3.5 w-3.5" />
-                {profile.university}
+                {profile.university} · ID {profile.studentId}
               </div>
               <h1 className="mt-1 font-display text-3xl font-bold text-emerald-950 sm:text-4xl">
                 {profile.name}
               </h1>
-              <p className="mt-1 text-sm font-medium text-emerald-800">
-                {profile.program} · ID: {profile.studentId} ({profile.batch}, {profile.currentTerm})
-              </p>
+              <p className="mt-1 text-sm font-medium text-emerald-800">{cv.tagline}</p>
             </div>
 
-            <div className="space-y-1 font-mono text-xs text-emerald-900/70 sm:text-right">
+            <div className="space-y-1 font-mono text-xs text-emerald-900/75 sm:text-right">
               <div className="flex items-center gap-1.5 sm:justify-end">
-                <MapPin className="h-3.5 w-3.5 text-emerald-700" />
-                <span>{profile.campus}</span>
+                <Phone className="h-3.5 w-3.5 text-emerald-700" />
+                <span>{cv.phone}</span>
               </div>
               <div className="flex items-center gap-1.5 sm:justify-end">
                 <Mail className="h-3.5 w-3.5 text-emerald-700" />
-                <span>{profile.email}</span>
+                <span>{cv.email}</span>
+              </div>
+              <div className="flex items-center gap-1.5 sm:justify-end">
+                <MapPin className="h-3.5 w-3.5 text-emerald-700" />
+                <span>
+                  {cv.location} · {cv.nationality}
+                </span>
               </div>
             </div>
           </div>
+
+          <p className="mt-4 text-xs leading-relaxed text-emerald-950/80 sm:text-sm">
+            {cv.professionalProfile}
+          </p>
         </header>
 
-        {/* Theory Classes */}
-        <section className="mt-8">
+        {/* Education */}
+        <section className="mt-7">
           <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
-            Theory Classes — Semester 0{profile.currentSemester} ({profile.currentTerm})
+            Education
           </h2>
-          <div className="mt-4 space-y-3">
-            {theoryCourses.map((c) => (
-              <div
-                key={c.id}
-                className="rounded-xl border border-emerald-900/10 bg-[#f8fcfa] p-3.5 print:bg-transparent"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-sm font-bold text-emerald-950">
-                    {c.code} — {c.title}
-                  </h3>
-                  {c.instructor && (
-                    <span className="font-mono text-[11px] text-emerald-800/70">
-                      {c.instructor}
-                    </span>
+          <div className="mt-3 space-y-3">
+            {cv.education.map((edu) => (
+              <div key={edu.degree} className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h3 className="font-display text-sm font-bold text-emerald-950">{edu.degree}</h3>
+                  <p className="text-xs text-emerald-900/75">{edu.institution}</p>
+                  {edu.details && (
+                    <p className="mt-0.5 text-xs text-emerald-950/70">{edu.details}</p>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-emerald-950/75">
-                  Topics: {c.topics.join(" · ")}
-                </p>
+                <div className="text-right font-mono text-[11px]">
+                  <div className="font-semibold text-emerald-900">{edu.period}</div>
+                  <div className="font-bold text-emerald-700">{edu.result}</div>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Lab Courses */}
-        <section className="mt-8 border-t border-emerald-900/12 pt-7">
+        {/* Work Experience */}
+        <section className="mt-7 border-t border-emerald-900/12 pt-6">
           <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
-            Lab Courses
+            Work Experience
           </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {labCourses.map((lab) => (
-              <div
-                key={lab.id}
-                className="rounded-xl border border-emerald-900/10 bg-[#f8fcfa] p-3.5 print:bg-transparent"
-              >
-                <h3 className="font-display text-sm font-bold text-emerald-950">
-                  {lab.code} — {lab.title}
-                </h3>
-                <ul className="mt-2 space-y-1 text-xs text-emerald-950/75">
-                  {lab.completedLessons.map((l) => (
-                    <li key={l.title}>• {l.title}</li>
+          <div className="mt-3 space-y-4">
+            {cv.workExperience.map((job) => (
+              <div key={`${job.organization}-${job.period}`}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display text-sm font-bold text-emerald-950">
+                    {job.role} — <span className="text-emerald-700">{job.organization}</span>
+                  </h3>
+                  <span className="font-mono text-[11px] font-semibold text-emerald-800">
+                    {job.period}
+                  </span>
+                </div>
+                <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-emerald-950/80">
+                  {job.bullets.map((b) => (
+                    <li key={b}>{b}</li>
                   ))}
                 </ul>
               </div>
@@ -107,43 +113,76 @@ export default function ResumePage() {
           </div>
         </section>
 
-        {/* Lab Work & Experience */}
-        <section className="mt-8 border-t border-emerald-900/12 pt-7">
-          <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
-            Hands-On Lab Work &amp; Experience
-          </h2>
-          <div className="mt-4 space-y-3.5">
-            {labWorkLogs.map((log) => (
-              <div key={log.id}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-sm font-bold text-emerald-950">
-                    {log.code} — {log.title}
-                  </h3>
-                  <span className="font-mono text-[11px] text-emerald-800/70">{log.date}</span>
+        {/* Leadership & Certified Projects */}
+        <div className="mt-7 grid gap-6 border-t border-emerald-900/12 pt-6 sm:grid-cols-2">
+          <section>
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+              Leadership &amp; Extracurricular
+            </h2>
+            <div className="mt-3 space-y-3">
+              {cv.leadership.map((item) => (
+                <div key={item.role}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-display text-sm font-bold text-emerald-950">
+                      {item.role}
+                    </h3>
+                    <span className="font-mono text-[10px] text-emerald-700">{item.period}</span>
+                  </div>
+                  <p className="font-mono text-[11px] text-emerald-800">{item.organization}</p>
+                  <p className="mt-1 text-xs text-emerald-950/75">{item.description}</p>
                 </div>
-                <p className="mt-1 text-xs text-emerald-950/75">{log.outcome}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
 
-        {/* Equipment Learned */}
-        <section className="mt-8 border-t border-emerald-900/12 pt-7">
-          <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
-            Lab Equipment Learned
-          </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {equipmentLearned.map((eq) => (
-              <div
-                key={eq.id}
-                className="rounded-xl border border-emerald-900/10 bg-[#f8fcfa] p-3.5 print:bg-transparent"
-              >
-                <h3 className="font-display text-sm font-bold text-emerald-950">{eq.name}</h3>
-                <p className="mt-1 text-xs text-emerald-950/70">{eq.purpose}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+          <section>
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+              Certified Projects &amp; Innovations
+            </h2>
+            <div className="mt-3 space-y-3">
+              {cv.certifiedProjects.map((proj) => (
+                <div key={proj.title}>
+                  <h3 className="font-display text-sm font-bold text-emerald-950">{proj.title}</h3>
+                  <p className="mt-0.5 text-xs text-emerald-950/75">{proj.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Skills, Languages & Current DIU GEB Coursework */}
+        <div className="mt-7 grid gap-6 border-t border-emerald-900/12 pt-6 sm:grid-cols-2">
+          <section>
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+              Technical Skills &amp; Languages
+            </h2>
+            <p className="mt-2.5 text-xs text-emerald-950/80">
+              <strong className="text-emerald-950">Technical:</strong>{" "}
+              {cv.technicalSkills.map((s) => `${s.name} (${s.level})`).join(" · ")}
+            </p>
+            <p className="mt-1.5 text-xs text-emerald-950/80">
+              <strong className="text-emerald-950">Additional:</strong> {cv.skillTags.join(", ")}
+            </p>
+            <p className="mt-1.5 text-xs text-emerald-950/80">
+              <strong className="text-emerald-950">Languages:</strong>{" "}
+              {cv.languages.map((l) => `${l.name} (${l.level})`).join(", ")}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+              Current DIU GEB Coursework (Sem 01)
+            </h2>
+            <ul className="mt-2.5 space-y-1 text-xs text-emerald-950/80">
+              {[...theoryCourses, ...labCourses].map((c) => (
+                <li key={c.id}>
+                  <strong className="font-mono text-emerald-900">{c.code}</strong> {c.title} —{" "}
+                  <span className="text-emerald-800/75">{c.instructor}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </main>
     </div>
   );

@@ -25,6 +25,7 @@ import { KineticHeading } from "@/components/KineticText";
 import { TheoryClassesSection } from "@/components/TheoryClassesSection";
 import { LabCoursesSection } from "@/components/LabCoursesSection";
 import { LabExperienceSection } from "@/components/LabExperienceSection";
+import { CvSection } from "@/components/CvSection";
 
 const TICKER_ITEMS = [
   "AREFIN RAHMAN · ID 263-59-037 · BATCH 263-A",
@@ -141,6 +142,16 @@ export function GebExperienceShell() {
                   <Microscope className="h-4 w-4 text-emerald-700" />
                   Lab Work &amp; Equipment
                 </a>
+
+                <a
+                  href="#cv"
+                  onClick={() => bioAudio.playTick(740)}
+                  data-cursor="CV"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-300/80 bg-white/85 px-5 py-3 text-sm font-medium text-emerald-900 backdrop-blur-md transition-colors hover:border-emerald-500 hover:bg-emerald-50"
+                >
+                  <FileText className="h-4 w-4 text-emerald-700" />
+                  Full CV
+                </a>
               </motion.div>
 
               {/* Strictly Real Current Stats */}
@@ -231,7 +242,10 @@ export function GebExperienceShell() {
         {/* ================= 03 · LAB WORK, EXPERIENCE & EQUIPMENT ================= */}
         <LabExperienceSection />
 
-        {/* ================= 04 · CONNECT FOOTER ================= */}
+        {/* ================= 04 · DIRECT CURRICULUM VITAE ================= */}
+        <CvSection />
+
+        {/* ================= 05 · CONNECT FOOTER ================= */}
         <footer
           id="contact"
           className="relative scroll-mt-20 border-t border-emerald-800/20 bg-emerald-950 py-16 text-emerald-50"
@@ -240,7 +254,7 @@ export function GebExperienceShell() {
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-emerald-300">
-                  04 / {profile.siteTitle}
+                  05 / {profile.siteTitle}
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
                   {profile.name} · ID {profile.studentId}

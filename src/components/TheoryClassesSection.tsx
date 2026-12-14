@@ -64,12 +64,10 @@ export function TheoryClassesSection() {
                     {course.title}
                   </h3>
 
-                  {course.instructor && (
-                    <div className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-xs text-emerald-700">
-                      <User className="h-3.5 w-3.5" />
-                      {course.instructor}
-                    </div>
-                  )}
+                  <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/75 px-3 py-1 font-mono text-[11px] font-medium text-emerald-800">
+                    <User className="h-3.5 w-3.5 text-emerald-600" />
+                    <span>Course Teacher: {course.instructor}</span>
+                  </div>
 
                   <p className="mt-3 text-sm leading-relaxed text-emerald-950/75">
                     {course.summary}
