@@ -6,6 +6,9 @@ export interface TheoryCourse {
   term: string;
   instructor: string;
   section?: string;
+  credits?: string;
+  grade?: string;
+  gradePoint?: string;
   summary: string;
   topics: string[];
 }
@@ -18,6 +21,9 @@ export interface LabCourse {
   term: string;
   instructor: string;
   section?: string;
+  credits?: string;
+  grade?: string;
+  gradePoint?: string;
   pairedTheoryCode: string;
   summary: string;
   completedLessons: { title: string; date?: string }[];
@@ -115,9 +121,12 @@ export const gebChronicle = {
     siteTitle: "GEB Chronicle",
     initials: "AR",
     studentId: "263-59-037",
-    batch: "Batch 263-A",
+    officialStudentId: "02426303051037",
+    batch: "Batch 6 · 263-A",
     currentTerm: "Fall 2026",
     currentSemester: 1,
+    latestSgpa: "3.65",
+    publishedCredits: "10.00",
     department: "Department of Genetic Engineering and Biotechnology",
     faculty: "Faculty of Health & Life Sciences",
     university: "Daffodil International University (DIU)",
@@ -146,7 +155,9 @@ export const gebChronicle = {
       number: 1,
       label: "Semester 01",
       term: "Fall 2026",
-      status: "Active" as const,
+      sgpa: "3.65",
+      totalCredits: "10.00",
+      status: "Completed" as const,
     },
   ],
 
@@ -160,6 +171,9 @@ export const gebChronicle = {
       term: "Fall 2026",
       instructor: "Prof. Dr. Khondoker Moazzem Hossain",
       section: "Batch 263-A",
+      credits: "2.00",
+      grade: "B",
+      gradePoint: "3.00",
       summary:
         "Core introductory course exploring recombinant DNA principles, biotechnology in medicine, food, agriculture, animal production, and biosafety.",
       topics: [
@@ -179,6 +193,9 @@ export const gebChronicle = {
       term: "Fall 2026",
       instructor: "Dr. Md. Mahmudul Islam",
       section: "Batch 263-A",
+      credits: "3.00",
+      grade: "A",
+      gradePoint: "3.75",
       summary:
         "Systematic study of animal kingdom classification, comparative anatomy of higher animals, aquatic type species, laboratory animal models, ecology, and major diseases.",
       topics: [
@@ -198,6 +215,9 @@ export const gebChronicle = {
       term: "Fall 2026",
       instructor: "Sourav Biswas Nayan",
       section: "Batch 263-A",
+      credits: "3.00",
+      grade: "A+",
+      gradePoint: "4.00",
       summary:
         "Foundational botany covering plant cellular organization, tissue systems, external morphology, root and stem anatomy, medicinal plants, and plant diseases.",
       topics: [
@@ -228,7 +248,7 @@ export const gebChronicle = {
     },
   ] as TheoryCourse[],
 
-  /** 02 — LAB COURSES (Real Fall 2026 lab courses + course teachers) */
+  /** 02 — LAB COURSES (Real Fall 2026 lab courses + course teachers + grades) */
   labCourses: [
     {
       id: "0512-1104",
@@ -238,6 +258,9 @@ export const gebChronicle = {
       term: "Fall 2026",
       instructor: "Asfia Ruhama",
       section: "Batch 263-A",
+      credits: "1.00",
+      grade: "A-",
+      gradePoint: "3.50",
       pairedTheoryCode: "0512-1103",
       summary:
         "Hands-on practical companion to Introduction to Animal Sciences covering ruminant digestive anatomy, external morphology of vertebrates and invertebrates, and animal habitats.",
@@ -253,11 +276,14 @@ export const gebChronicle = {
     {
       id: "0512-1106",
       code: "0512-1106",
-      title: "Basic Plant Science with Practical",
+      title: "Basic Plant Science Practical",
       semester: 1,
       term: "Fall 2026",
       instructor: "Dr. Md. Mahmudul Islam",
       section: "263-A1 & 263-A2",
+      credits: "1.00",
+      grade: "A",
+      gradePoint: "3.75",
       pairedTheoryCode: "0512-1105",
       summary:
         "Practical laboratory sessions exploring plant cell & tissue anatomy, external morphology, and primary/secondary characteristics of plant roots and stems.",
@@ -420,10 +446,10 @@ export const gebChronicle = {
       "Driven first-year undergraduate pursuing a B.Sc. in Genetic Engineering and Biotechnology at Daffodil International University. Pairs a strong scientific academic record with hands-on skills in computing, Python, Java, and AI-assisted development. Brings proven leadership as a BNCC Platoon Commander and Photography Club Ex-President, alongside practical experience in digital PR, customer sales, and social media management, plus certified school-level engineering innovations.",
     education: [
       {
-        degree: "B.Sc. in Genetic Engineering and Biotechnology",
+        degree: "B.Sc. (Hon's) in Genetic Engineering and Biotechnology",
         institution: "Daffodil International University (DIU), Dhaka",
-        period: "1st Year · Present",
-        result: "Ongoing",
+        period: "Fall 2026 · Batch 6",
+        result: "SGPA: 3.65 / 4.00",
         details:
           "Focusing on molecular biology, genetics, and biotechnology integrated with modern computational skills.",
       },

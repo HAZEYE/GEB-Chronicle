@@ -33,9 +33,14 @@ export function TheoryClassesSection() {
             </p>
           </div>
 
-          <span className="w-fit rounded-full border border-emerald-200 bg-white/90 px-4 py-1.5 font-mono text-xs font-semibold text-emerald-800 shadow-sm">
-            {gebChronicle.theoryCourses.length} Theory Courses · Semester 01
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="w-fit rounded-full border border-emerald-700 bg-emerald-800 px-4 py-1.5 font-mono text-xs font-semibold text-white shadow-sm">
+              Fall 2026 SGPA: {gebChronicle.profile.latestSgpa} / 4.00
+            </span>
+            <span className="w-fit rounded-full border border-emerald-200 bg-white/90 px-4 py-1.5 font-mono text-xs font-semibold text-emerald-800 shadow-sm">
+              {gebChronicle.theoryCourses.length} Theory Courses
+            </span>
+          </div>
         </div>
 
         <div className="mt-10 grid items-start gap-5 md:grid-cols-2">
@@ -52,12 +57,27 @@ export function TheoryClassesSection() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-900">
-                      {course.code}
-                    </span>
-                    <span className="font-mono text-[11px] text-emerald-900/55">
-                      {course.term} · {course.section}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-900">
+                        {course.code}
+                      </span>
+                      {course.credits && (
+                        <span className="font-mono text-[11px] text-emerald-900/60">
+                          {course.credits} cr
+                        </span>
+                      )}
+                    </div>
+
+                    {course.grade ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-800 px-3 py-1 font-mono text-xs font-bold text-white shadow-sm">
+                        <span>{course.grade}</span>
+                        <span className="text-emerald-200">· {course.gradePoint}</span>
+                      </span>
+                    ) : (
+                      <span className="rounded-full border border-emerald-900/15 bg-emerald-50/70 px-3 py-1 font-mono text-[10px] font-medium text-emerald-800/70">
+                        Grade Pending
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-emerald-950">

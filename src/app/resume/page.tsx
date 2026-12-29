@@ -171,13 +171,20 @@ export default function ResumePage() {
 
           <section>
             <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
-              Current DIU GEB Coursework (Sem 01)
+              Fall 2026 Academic Result (SGPA: {profile.latestSgpa})
             </h2>
-            <ul className="mt-2.5 space-y-1 text-xs text-emerald-950/80">
+            <ul className="mt-2.5 space-y-1.5 text-xs text-emerald-950/80">
               {[...theoryCourses, ...labCourses].map((c) => (
-                <li key={c.id}>
-                  <strong className="font-mono text-emerald-900">{c.code}</strong> {c.title} —{" "}
-                  <span className="text-emerald-800/75">{c.instructor}</span>
+                <li key={c.id} className="flex items-baseline justify-between gap-2">
+                  <span>
+                    <strong className="font-mono text-emerald-900">{c.code}</strong> {c.title}{" "}
+                    <span className="text-emerald-800/70">({c.instructor})</span>
+                  </span>
+                  {c.grade && (
+                    <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-bold text-emerald-800">
+                      {c.grade} ({c.gradePoint})
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

@@ -29,11 +29,11 @@ import { LabExperienceSection } from "@/components/LabExperienceSection";
 import { CvSection } from "@/components/CvSection";
 
 const TICKER_ITEMS = [
-  "AREFIN RAHMAN · ID 263-59-037 · BATCH 263-A",
+  "AREFIN RAHMAN · REG ID 263-59-037 · BATCH 6 (263-A)",
   "DIU · DEPT. OF GENETIC ENGINEERING & BIOTECHNOLOGY",
-  "FALL 2026 · SEMESTER 01",
-  "0512-1101 INTRO TO GEB · 0512-1103 ANIMAL SCIENCES · 0512-1105 PLANT SCIENCE",
-  "0512-1104 ANIMAL PRACTICAL · 0512-1106 PLANT PRACTICAL",
+  "FALL 2026 RESULT · SGPA 3.65 / 4.00",
+  "BASIC PLANT SCIENCE A+ (4.00) · ANIMAL SCIENCES A (3.75) · PLANT PRACTICAL A (3.75)",
+  "ANIMAL PRACTICAL A- (3.50) · INTRO TO GEB B (3.00)",
 ];
 
 export function GebExperienceShell() {
@@ -165,16 +165,16 @@ export function GebExperienceShell() {
               >
                 {[
                   {
+                    value: profile.latestSgpa,
+                    label: "Fall 2026 SGPA",
+                  },
+                  {
                     value: `Sem 0${profile.currentSemester}`,
-                    label: `${profile.currentTerm} (1/12)`,
+                    label: `${profile.publishedCredits} Credits`,
                   },
                   {
-                    value: `${theoryCourses.length}`,
-                    label: "Theory Classes",
-                  },
-                  {
-                    value: `${labCourses.length}`,
-                    label: "Lab Courses",
+                    value: `${theoryCourses.length} / ${labCourses.length}`,
+                    label: "Theory & Labs",
                   },
                   {
                     value: `${labWorkLogs.length} / ${equipmentLearned.length}`,

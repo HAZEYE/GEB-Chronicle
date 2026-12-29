@@ -44,18 +44,25 @@ export function LabCoursesSection() {
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-2.5 py-1 font-mono text-xs font-bold text-white">
                       <FlaskConical className="h-3 w-3 text-emerald-200" />
                       {lab.code}
                     </span>
+                    {lab.credits && (
+                      <span className="font-mono text-[11px] text-emerald-900/60">
+                        {lab.credits} cr
+                      </span>
+                    )}
                     <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
                       Paired with {lab.pairedTheoryCode}
                     </span>
                   </div>
-                  {lab.section && (
-                    <span className="font-mono text-[11px] text-emerald-900/60">
-                      {lab.section}
+
+                  {lab.grade && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-800 px-3 py-1 font-mono text-xs font-bold text-white shadow-sm">
+                      <span>{lab.grade}</span>
+                      <span className="text-emerald-200">· {lab.gradePoint}</span>
                     </span>
                   )}
                 </div>
