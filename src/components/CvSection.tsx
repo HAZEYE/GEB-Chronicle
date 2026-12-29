@@ -30,7 +30,7 @@ export function CvSection() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-emerald-700">
-              04 / Curriculum Vitae
+              02 / Curriculum Vitae
             </p>
             <KineticHeading
               text="Full academic & personal CV."

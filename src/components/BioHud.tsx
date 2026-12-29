@@ -9,11 +9,9 @@ import { bioAudio } from "@/components/BioAudioEngine";
 
 export const CHAPTERS = [
   { id: "origin", code: "00", label: "Overview" },
-  { id: "theory", code: "01", label: "Theory" },
-  { id: "labs", code: "02", label: "Labs" },
-  { id: "lab-work", code: "03", label: "Lab Work" },
-  { id: "cv", code: "04", label: "CV" },
-  { id: "contact", code: "05", label: "Connect" },
+  { id: "semesters", code: "01", label: "Semesters" },
+  { id: "cv", code: "02", label: "CV" },
+  { id: "contact", code: "03", label: "Connect" },
 ] as const;
 
 export function BioHud({
@@ -100,7 +98,7 @@ export function BioHud({
             aria-label="Primary sections"
             className="hidden items-center gap-1 rounded-full border border-emerald-200/90 bg-white/85 px-2 py-1 shadow-sm backdrop-blur-md md:flex"
           >
-            {CHAPTERS.slice(1, 5).map((ch, i) => {
+            {CHAPTERS.slice(1).map((ch, i) => {
               const isActive = activeIdx === i + 1;
               return (
                 <a
@@ -163,7 +161,7 @@ export function BioHud({
         className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 lg:flex"
       >
         <div className="font-mono text-[10px] font-semibold text-emerald-800">
-          {currentChapter.code} / 05
+          {currentChapter.code} / 03
         </div>
         <nav className="flex flex-col items-end gap-2">
           {CHAPTERS.map((chapter, idx) => {

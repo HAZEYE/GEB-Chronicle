@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Dna, Mail, MapPin, Phone } from "lucide-react";
-import { gebChronicle } from "@/data/gebJourney";
+import { computeAcademicSummary, gebChronicle } from "@/data/gebJourney";
 import { PrintResumeButton } from "@/components/PrintResumeButton";
 
 export const metadata: Metadata = {
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function ResumePage() {
-  const { profile, cv, theoryCourses, labCourses } = gebChronicle;
+  const { profile, cv, semesters } = gebChronicle;
+  const summary = computeAcademicSummary();
 
   return (
     <div className="min-h-screen bg-[#f4fbf7] px-6 py-10 text-emerald-950 print:bg-white print:p-0">
@@ -150,7 +151,7 @@ export default function ResumePage() {
           </section>
         </div>
 
-        {/* Skills, Languages & Current DIU GEB Coursework */}
+        {/* Skills & Semester Academic Record */}
         <div className="mt-7 grid gap-6 border-t border-emerald-900/12 pt-6 sm:grid-cols-2">
           <section>
             <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
@@ -171,23 +172,35 @@ export default function ResumePage() {
 
           <section>
             <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
-              Fall 2026 Academic Result (SGPA: {profile.latestSgpa})
+              DIU GEB Academic Record (CGPA: {summary.cgpa})
             </h2>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-emerald-950/80">
-              {[...theoryCourses, ...labCourses].map((c) => (
-                <li key={c.id} className="flex items-baseline justify-between gap-2">
-                  <span>
-                    <strong className="font-mono text-emerald-900">{c.code}</strong> {c.title}{" "}
-                    <span className="text-emerald-800/70">({c.instructor})</span>
-                  </span>
-                  {c.grade && (
-                    <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-bold text-emerald-800">
-                      {c.grade} ({c.gradePoint})
+            <div className="mt-2.5 space-y-3">
+              {semesters.map((sem) => (
+                <div key={sem.number}>
+                  <div className="flex items-baseline justify-between font-mono text-[11px] font-bold text-emerald-900">
+                    <span>
+                      {sem.label} ({sem.term})
                     </span>
-                  )}
-                </li>
+                    <span>SGPA: {sem.sgpa}</span>
+                  </div>
+                  <ul className="mt-1 space-y-1 text-xs text-emerald-950/80">
+                    {[...sem.theoryCourses, ...sem.labCourses].map((c) => (
+                      <li key={c.id} className="flex items-baseline justify-between gap-2">
+                        <span>
+                          <strong className="font-mono text-emerald-900">{c.code}</strong>{" "}
+                          {c.title}
+                        </span>
+                        {c.grade && (
+                          <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-bold text-emerald-800">
+                            {c.grade} ({c.gradePoint})
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
         </div>
       </main>

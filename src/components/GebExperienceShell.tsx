@@ -7,25 +7,21 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpRight,
-  BookOpen,
   Check,
   Copy,
   Dna,
   FileText,
-  FlaskConical,
+  GraduationCap,
   MapPin,
-  Microscope,
 } from "lucide-react";
-import { gebChronicle } from "@/data/gebJourney";
+import { computeAcademicSummary, gebChronicle } from "@/data/gebJourney";
 import { bioAudio } from "@/components/BioAudioEngine";
 import { BioWebGLStage } from "@/components/BioWebGLStage";
 import { MicroscopeCursor } from "@/components/MicroscopeCursor";
 import { BioHud } from "@/components/BioHud";
 import { DiuMicroMark } from "@/components/DiuBadge";
 import { KineticHeading } from "@/components/KineticText";
-import { TheoryClassesSection } from "@/components/TheoryClassesSection";
-import { LabCoursesSection } from "@/components/LabCoursesSection";
-import { LabExperienceSection } from "@/components/LabExperienceSection";
+import { SemesterBranchSection } from "@/components/SemesterBranchSection";
 import { CvSection } from "@/components/CvSection";
 
 const TICKER_ITEMS = [
@@ -40,7 +36,9 @@ export function GebExperienceShell() {
   const [audioOn, setAudioOn] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const { profile, theoryCourses, labCourses, labWorkLogs, equipmentLearned } = gebChronicle;
+  const { profile } = gebChronicle;
+  const summary = computeAcademicSummary();
+  const latest = summary.latestSemester;
 
   const handleToggleAudio = () => {
     const next = bioAudio.toggle();
@@ -87,10 +85,14 @@ export function GebExperienceShell() {
                   <DiuMicroMark className="h-3.5 w-3.5 text-blue-800/80" />
                   DIU · GEB · {profile.batch}
                 </span>
-                <span className="hidden h-3 w-px bg-emerald-200 sm:inline-block" />
-                <span className="hidden font-mono text-[11px] font-medium text-emerald-700 sm:inline">
-                  {profile.currentTerm} · Semester 0{profile.currentSemester}
-                </span>
+                {latest && (
+                  <>
+                    <span className="hidden h-3 w-px bg-emerald-200 sm:inline-block" />
+                    <span className="hidden font-mono text-[11px] font-medium text-emerald-700 sm:inline">
+                      {latest.term} · {latest.label}
+                    </span>
+                  </>
+                )}
               </motion.div>
 
               <KineticHeading
@@ -108,7 +110,7 @@ export function GebExperienceShell() {
                 {profile.subheadline}
               </motion.p>
 
-              {/* Direct Jump Pills to the 3 Dedicated Sections */}
+              {/* Direct CTAs */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -116,47 +118,27 @@ export function GebExperienceShell() {
                 className="mt-8 flex flex-wrap items-center gap-3"
               >
                 <a
-                  href="#theory"
-                  onClick={() => bioAudio.playTick(620)}
-                  data-cursor="THEORY"
+                  href="#semesters"
+                  onClick={() => bioAudio.playTick(640)}
+                  data-cursor="SEMESTERS"
                   className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(6,95,70,0.45)] transition-all hover:scale-105 hover:bg-emerald-700"
                 >
-                  <BookOpen className="h-4 w-4 text-emerald-200" />
-                  Theory Classes
-                </a>
-
-                <a
-                  href="#labs"
-                  onClick={() => bioAudio.playTick(660)}
-                  data-cursor="LABS"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-white/88 px-5 py-3 text-sm font-semibold text-emerald-900 shadow-sm backdrop-blur-md transition-colors hover:border-emerald-500 hover:bg-emerald-50"
-                >
-                  <FlaskConical className="h-4 w-4 text-emerald-700" />
-                  Lab Courses
-                </a>
-
-                <a
-                  href="#lab-work"
-                  onClick={() => bioAudio.playTick(700)}
-                  data-cursor="LAB WORK"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/85 px-5 py-3 text-sm font-medium text-emerald-900 backdrop-blur-md transition-colors hover:border-emerald-400 hover:bg-emerald-100/80"
-                >
-                  <Microscope className="h-4 w-4 text-emerald-700" />
-                  Lab Work &amp; Equipment
+                  <GraduationCap className="h-4 w-4 text-emerald-200" />
+                  Explore Semesters &amp; Grades
                 </a>
 
                 <a
                   href="#cv"
-                  onClick={() => bioAudio.playTick(740)}
+                  onClick={() => bioAudio.playTick(700)}
                   data-cursor="CV"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-300/80 bg-white/85 px-5 py-3 text-sm font-medium text-emerald-900 backdrop-blur-md transition-colors hover:border-emerald-500 hover:bg-emerald-50"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-white/88 px-5 py-3 text-sm font-semibold text-emerald-900 shadow-sm backdrop-blur-md transition-colors hover:border-emerald-500 hover:bg-emerald-50"
                 >
                   <FileText className="h-4 w-4 text-emerald-700" />
                   Full CV
                 </a>
               </motion.div>
 
-              {/* Strictly Real Current Stats */}
+              {/* Auto-calculated Real Stats */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -165,19 +147,19 @@ export function GebExperienceShell() {
               >
                 {[
                   {
-                    value: profile.latestSgpa,
-                    label: "Fall 2026 SGPA",
+                    value: summary.cgpa,
+                    label: "CGPA / SGPA",
                   },
                   {
-                    value: `Sem 0${profile.currentSemester}`,
-                    label: `${profile.publishedCredits} Credits`,
+                    value: `Sem 0${summary.semesterCount}`,
+                    label: `${summary.gradedCredits} Credits`,
                   },
                   {
-                    value: `${theoryCourses.length} / ${labCourses.length}`,
+                    value: `${summary.totalTheory} / ${summary.totalLabs}`,
                     label: "Theory & Labs",
                   },
                   {
-                    value: `${labWorkLogs.length} / ${equipmentLearned.length}`,
+                    value: `${summary.totalLogs} / ${summary.totalTools}`,
                     label: "Logs & Tools",
                   },
                 ].map((stat) => (
@@ -226,7 +208,7 @@ export function GebExperienceShell() {
             </div>
 
             <a
-              href="#theory"
+              href="#semesters"
               data-cursor="SCROLL"
               className="mx-auto flex flex-col items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.26em] text-emerald-800/75 transition-colors hover:text-emerald-950 sm:mx-0"
             >
@@ -240,7 +222,7 @@ export function GebExperienceShell() {
             </a>
 
             <div className="hidden font-mono text-[11px] font-medium text-emerald-900/60 lg:block">
-              ID: {profile.studentId}
+              Reg ID: {profile.studentId}
             </div>
           </div>
         </section>
@@ -257,19 +239,13 @@ export function GebExperienceShell() {
           </div>
         </div>
 
-        {/* ================= 01 · THEORY CLASSES ================= */}
-        <TheoryClassesSection />
+        {/* ================= 01 · UNIFIED SEMESTERS BRANCH ================= */}
+        <SemesterBranchSection />
 
-        {/* ================= 02 · LAB COURSES ================= */}
-        <LabCoursesSection />
-
-        {/* ================= 03 · LAB WORK, EXPERIENCE & EQUIPMENT ================= */}
-        <LabExperienceSection />
-
-        {/* ================= 04 · DIRECT CURRICULUM VITAE ================= */}
+        {/* ================= 02 · DIRECT CURRICULUM VITAE ================= */}
         <CvSection />
 
-        {/* ================= 05 · CONNECT FOOTER ================= */}
+        {/* ================= 03 · CONNECT FOOTER ================= */}
         <footer
           id="contact"
           className="relative scroll-mt-20 border-t border-emerald-800/20 bg-emerald-950 py-16 text-emerald-50"
@@ -278,14 +254,14 @@ export function GebExperienceShell() {
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-emerald-300">
-                  05 / {profile.siteTitle}
+                  03 / {profile.siteTitle}
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
                   {profile.name} · ID {profile.studentId}
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-emerald-100/75">
-                  {profile.program} ({profile.batch}, {profile.currentTerm}) at {profile.university}.
-                  Updated at the end of every semester with real completed coursework and lab work.
+                  {profile.program} ({profile.batch}) at {profile.university}. Updated at the end of
+                  every semester with official course GPAs, SGPAs, and lab work.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
